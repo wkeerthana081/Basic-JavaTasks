@@ -1,29 +1,21 @@
-
 import java.util.Scanner;
-
 public class mergesort1 {
     static int countInversions(int arr[], int left, int right) {
         int count = 0;
-
         if (left < right) {
             int mid = (left + right) / 2;
-
             count += countInversions(arr, left, mid);
             count += countInversions(arr, mid + 1, right);
             count += merge(arr, left, mid, right);
         }
-
         return count;
     }
-
     static int merge(int arr[], int left, int mid, int right) {
         int temp[] = new int[right - left + 1];
-
         int i = left;
         int j = mid + 1;
         int k = 0;
         int count = 0;
-
         while (i <= mid && j <= right) {
             if (arr[i] <= arr[j]) {
                 temp[k++] = arr[i++];
